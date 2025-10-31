@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>LEVEL ANDROID</title>
+
+<style>
+/* ✅ Fuente predeterminada */
+* {
+  font-family: "Times New Roman", serif !important;
+}
+
+/* Fondo suave elegante */
+.bg {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(to bottom right, #eff6ff, #eef2ff, #faf5ff);
+}
+
+/* Logo centrado */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.logo-container img {
+  height: 70px;
+}
+
+/* Contenedor casi full width */
+.card {
+  width: 90%;
+  margin: 0 auto;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+/* Texto introductorio */
+.intro-text {
+  font-size: 17px;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+/* Menús */
+.dropdown {
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1E293B;
+  background: linear-gradient(135deg, #DBEAFE, #C7D9FF);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .25s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dropdown:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* Flecha animada */
+.arrow {
+  transition: transform .25s ease;
+}
+.arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Sub menú general */
+.submenu {
+  display: none;
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 3px solid #DBEAFE;
+  animation: fadeIn .3s ease;
+  margin-bottom: 16px;
+}
+
+/* Botones sub-submenu */
+.sub-submenu-btn {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1E293B;
+  background: #EFF6FF;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .25s ease;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-submenu-btn:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+  transform: translateY(-2px);
+}
+
+/* Contenedor texto sub-submenu */
+.sub-submenu {
+  display: none;
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 2px solid #C7D9FF;
+  animation: fadeIn .3s ease;
+}
+
+/* Texto dentro del submenu */
+.description, .sub-description {
+  line-height: 1.6;
+  font-weight: 500;
+  color: #334155;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-6px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body class="bg">
+
+<!-- LOGO -->
+<div class="logo-container">
+  <img src="logo-level-web.png" alt="LEVEL Logo">
+</div>
+
+<!-- TARJETA -->
+<div class="card">
+
+  <!-- ✅ TEXTO INTRODUCTORIO -->
+  <div class="intro-text">
+    En esta página encontrarás una guía detallada sobre el uso de nuestra aplicación 
+    <strong>Level Android</strong>, con el objetivo de ayudarte a comprender sus funciones y aprovecharla al máximo.
+  </div>
+
+  <!-- ✅ MENU: ORDER ENTRY -->
+  <div class="dropdown" onclick="toggleMenu('orderMenu','orderArrow')">
+    Order entry
+    <span id="orderArrow" class="arrow">▼</span>
+  </div>
+
+  <div id="orderMenu" class="submenu">
+    <div class="description">
+      <strong>Order Entry</strong> es el módulo encargado de la creación y gestión de órdenes dentro del sistema. 
+      A través de él podrás generar pedidos según el tipo de servicio seleccionado, como 
+      <strong>Dine In, Bar Tab, Counter, Drive Thru</strong> o <strong>Phone Order</strong>.<br><br>
+
+      En este módulo se mostrará el menú previamente configurado en <strong>Level Web</strong>, permitiendo seleccionar productos 
+      y aplicar diferentes configuraciones a las órdenes, tales como propinas (tips), descuentos o cortesía (comps), 
+      división de cuenta (splits), entre otras opciones.<br><br>
+
+      Además, desde Order Entry también es posible realizar el proceso de pago de las órdenes.<br><br>
+
+      Todo lo referente a este módulo será explicado con mayor detalle en la sección superior de esta guía.
+    </div>
+
+    <!-- ✅ Submenú Menu -->
+    <div class="sub-submenu-btn" onclick="toggleMenu('menuSub','menuArrow')">
+      📋 Menu
+      <span id="menuArrow">▼</span>
+    </div>
+
+    <div id="menuSub" class="sub-submenu">
+      <div class="sub-description">
+        Al ingresar a Order Entry, en la parte lateral izquierda podrás visualizar el menú configurado previamente en Level Web. 
+        Este menú está organizado por categorías y, al seleccionar cualquiera de ellas, se mostrarán los productos correspondientes.<br><br>
+
+        Los productos pueden incluir información como tallas, precios e imágenes. También hay productos tipo pizza con configuraciones especiales.
+      </div>
+    </div>
+
+    <!-- ✅ Submenú Configuraciones -->
+    <div class="sub-submenu-btn" onclick="toggleMenu('orderConfigSub','orderConfigArrow')">
+      ⚙️ Configuraciones de Orden
+      <span id="orderConfigArrow">▼</span>
+    </div>
+
+    <div id="orderConfigSub" class="sub-submenu">
+      <div class="sub-description">
+        Estas son algunas configuraciones disponibles:<br><br>
+        <strong>Search:</strong> Permite buscar los artículos disponibles en el menú.<br>
+        <strong>Tips:</strong> Permite agregar una propina a la orden.<br>
+        <strong>Print:</strong> Permite imprimir información de la orden, como una pre-cuenta.<br>
+        <strong>Split Even:</strong> Divide el total de la cuenta de forma equitativa entre la cantidad de personas indicada.<br>
+        <strong>Split Check:</strong> Crea cuentas separadas para que cada cliente pague únicamente lo correspondiente a su orden.<br>
+        <strong>Discount:</strong> Permite aplicar un descuento a la orden, ya sea en monto o porcentaje.<br>
+        <strong>Comp:</strong> Permite aplicar una compensación al cliente, también en monto o porcentaje, funcionando como una rebaja en el valor total de la orden.<br>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ MENU: DINE IN -->
+  <div class="dropdown" onclick="toggleMenu('dineMenu','dineArrow')">
+    Dine in
+    <span id="dineArrow" class="arrow">▼</span>
+  </div>
+
+  <div id="dineMenu" class="submenu">
+    <div class="description">
+      En la modalidad <strong>Dine In</strong> se pueden visualizar los pisos y las mesas previamente configuradas desde <strong>Level Web</strong>.<br>
+      También permite crear órdenes asociadas a una mesa y gestionar los pedidos dentro del establecimiento.
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu(menuId, arrowId) {
+  const menu = document.getElementById(menuId);
+  const arrow = document.getElementById(arrowId);
+  const isOpen = menu.style.display === "block";
+
+  menu.style.display = isOpen ? "none" : "block";
+  arrow.classList.toggle("rotate", !isOpen);
+}
+</script>
+
+</body>
+</html>
