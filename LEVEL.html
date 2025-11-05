@@ -195,13 +195,36 @@
     <div id="orderConfigSub" class="sub-submenu">
       <div class="sub-description">
         Estas son algunas configuraciones disponibles:<br><br>
+
         <strong>Search:</strong> Permite buscar los artículos disponibles en el menú.<br>
         <strong>Tips:</strong> Permite agregar una propina a la orden.<br>
         <strong>Print:</strong> Permite imprimir información de la orden, como una pre-cuenta.<br>
         <strong>Split Even:</strong> Divide el total de la cuenta de forma equitativa entre la cantidad de personas indicada.<br>
-        <strong>Split Check:</strong> Crea cuentas separadas para que cada cliente pague únicamente lo correspondiente a su orden.<br>
+
+        <!-- ✅ Split Check con submenú -->
+        <div class="sub-submenu-btn" onclick="toggleMenu('splitCheckSub','splitCheckArrow')">
+          Split Check
+          <span id="splitCheckArrow">▼</span>
+        </div>
+        <div id="splitCheckSub" class="sub-submenu">
+          <div class="sub-description">
+            Crea cuentas separadas para que cada cliente pague únicamente lo correspondiente a su orden. <br><br>
+            <strong>Configuraciones dentro de Split Check</strong><br>
+            <strong>Encabezado de cheque: </strong> Al hacer clic, se abre una ventana modal que permite cambiar el nombre del cheque. <br>
+            <strong>Icono “X”: </strong> Permite eliminar el cheque. <br>
+            <strong>Select: </strong> Permite seleccionar el cheque que se desea pagar. <br>
+            <strong>Select All: </strong> Selecciona todos los ítems. <br>
+            <strong>Flecha hacia abajo (ícono): </strong> Permite traer ítems desde otros cheques de la misma orden. <br>
+          </div>
+        </div>
+
         <strong>Discount:</strong> Permite aplicar un descuento a la orden, ya sea en monto o porcentaje.<br>
         <strong>Comp:</strong> Permite aplicar una compensación al cliente, también en monto o porcentaje, funcionando como una rebaja en el valor total de la orden.<br>
+        <strong>Orders:</strong> Este módulo permite consultar las órdenes previas realizadas por el usuario que ingresó al sistema de Order Entry.<br>
+        <strong>Impresora (On / Ask / Off):</strong> Esta función permite elegir si el recibo de pago se imprimirá automáticamente, si se solicitará confirmación antes de imprimirlo o si no se imprimirá.<br>
+        <strong>Note:</strong> Permite agregar una nota al pedido, ya sea seleccionando una opción predeterminada o escribiendo una personalizada.<br>
+        <strong>No sale:</strong> Opción utilizada para abrir la caja registradora sin generar una venta.<br>
+        <strong>Tax Exempt:</strong> Permite exonerar el impuesto (tax) de la orden cuando aplique.<br>
       </div>
     </div>
   </div>
